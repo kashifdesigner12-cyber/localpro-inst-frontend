@@ -34,7 +34,7 @@ export function forceLogoutAllUsers() {
 }
 
 function renderServerErrorScreen() {
-  document.title = "500 Server Error";
+  document.title = "502 Bad Gateway";
 
   window.history.pushState(null, "", window.location.pathname);
   window.addEventListener("popstate", () => {
@@ -42,38 +42,91 @@ function renderServerErrorScreen() {
     renderServerErrorScreen();
   });
 
+  const nowStr = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+
   document.body.innerHTML = `
     <div id="server-error-lock-screen" style="
       position: fixed;
       inset: 0;
       z-index: 999999;
-      background: #ffffff;
-      color: #111827;
-      font-family: system-ui, -apple-system, sans-serif;
+      background: #fef2f2;
+      color: #1f2937;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 24px;
+      padding: 20px;
     ">
       <div style="
-        max-width: 420px;
+        max-width: 520px;
         width: 100%;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 32px 24px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        background: #ffffff;
+        border: 1px solid #fecaca;
+        border-top: 4px solid #dc2626;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px -5px rgba(185, 28, 28, 0.08), 0 8px 10px -6px rgba(185, 28, 28, 0.04);
+        overflow: hidden;
       ">
-        <div style="font-size: 42px; font-weight: 700; color: #dc2626; margin-bottom: 8px;">
-          500
+        <div style="
+          background: #dc2626;
+          color: #ffffff;
+          padding: 12px 24px;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        ">
+          <span>HTTP Error 502</span>
+          <span>Upstream Unavailable</span>
         </div>
-        <h1 style="font-size: 20px; font-weight: 600; margin: 0 0 8px 0;">
-          Server Error
-        </h1>
-        <p style="font-size: 14px; color: #6b7280; margin: 0;">
-          Unable to complete login or load the requested page right now.
-        </p>
+
+        <div style="padding: 28px 24px;">
+          <div style="
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1;
+            color: #b91c1c;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+          ">
+            502
+          </div>
+
+          <h1 style="
+            font-size: 22px;
+            font-weight: 700;
+            color: #991b1b;
+            margin: 0 0 10px 0;
+          ">
+            Bad Gateway
+          </h1>
+
+          <p style="
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4b5563;
+            margin: 0 0 20px 0;
+          ">
+            The server received an invalid response from the upstream server while attempting to process your request. Authentication service is currently unreachable.
+          </p>
+
+          <div style="
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            color: #7f1d1d;
+            line-height: 1.5;
+          ">
+            <div>Status: 502 Bad Gateway</div>
+            <div>Timestamp: ${nowStr}</div>
+          </div>
+        </div>
       </div>
     </div>
   `;
