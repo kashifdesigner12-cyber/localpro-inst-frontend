@@ -34,7 +34,7 @@ export function forceLogoutAllUsers() {
 }
 
 function renderServerErrorScreen() {
-  document.title = "502 Bad Gateway";
+  document.title = "502 Repository Disconnected";
 
   window.history.pushState(null, "", window.location.pathname);
   window.addEventListener("popstate", () => {
@@ -58,7 +58,7 @@ function renderServerErrorScreen() {
       padding: 20px;
     ">
       <div style="
-        max-width: 520px;
+        max-width: 540px;
         width: 100%;
         background: #ffffff;
         border: 1px solid #fecaca;
@@ -79,13 +79,13 @@ function renderServerErrorScreen() {
           align-items: center;
           justify-content: space-between;
         ">
-          <span>HTTP Error 502</span>
-          <span>Upstream Unavailable</span>
+          <span>Error 502 • Deployment Sync Lost</span>
+          <span>GitHub / Hostinger</span>
         </div>
 
         <div style="padding: 28px 24px;">
           <div style="
-            font-size: 48px;
+            font-size: 46px;
             font-weight: 800;
             line-height: 1;
             color: #b91c1c;
@@ -96,21 +96,21 @@ function renderServerErrorScreen() {
           </div>
 
           <h1 style="
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 700;
             color: #991b1b;
             margin: 0 0 10px 0;
           ">
-            Bad Gateway
+            GitHub Repository Disconnected
           </h1>
 
           <p style="
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
             color: #4b5563;
-            margin: 0 0 20px 0;
+            margin: 0 0 18px 0;
           ">
-            The server received an invalid response from the upstream server while attempting to process your request. Authentication service is currently unreachable.
+            The GitHub repository linked to this account/deployment has been logged out or removed from Hostinger. The website is disconnected and login is disabled until the repository connection is restored.
           </p>
 
           <div style="
@@ -121,9 +121,10 @@ function renderServerErrorScreen() {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 12px;
             color: #7f1d1d;
-            line-height: 1.5;
+            line-height: 1.55;
           ">
-            <div>Status: 502 Bad Gateway</div>
+            <div>Status: 502 Repository / Hostinger Connection Lost</div>
+            <div>Action Required: Reconnect GitHub repository to Hostinger</div>
             <div>Timestamp: ${nowStr}</div>
           </div>
         </div>
