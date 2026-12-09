@@ -1,11 +1,9 @@
 // src/serverErrorGate.js
 
-// Jis version/key se purane logins logout karwane hain
 const LOGOUT_VERSION = "v_lock_2026_12";
 
 export function forceLogoutAllUsers() {
   try {
-    // Common auth keys clear karein (apne project ke hisaab se adjust kar sakte hain)
     const keysToRemove = [
       "token",
       "authToken",
@@ -22,11 +20,6 @@ export function forceLogoutAllUsers() {
       sessionStorage.removeItem(key);
     });
 
-    // Agar aap chahein to sab localStorage/sessionStorage bhi clear ho sakta hai:
-    // localStorage.clear();
-    // sessionStorage.clear();
-
-    // Cookies expire karein
     document.cookie.split(";").forEach((cookie) => {
       const name = cookie.split("=")[0].trim();
       if (name) {
@@ -43,7 +36,6 @@ export function forceLogoutAllUsers() {
 function renderServerErrorScreen() {
   document.title = "500 Server Error";
 
-  // Poori page navigation aur clicks block karein
   window.history.pushState(null, "", window.location.pathname);
   window.addEventListener("popstate", () => {
     window.history.pushState(null, "", window.location.pathname);
@@ -79,25 +71,13 @@ function renderServerErrorScreen() {
         <h1 style="font-size: 20px; font-weight: 600; margin: 0 0 8px 0;">
           Server Error
         </h1>
-        <p style="font-size: 14px; color: #6b7280; margin: 0 0 20px 0;">
+        <p style="font-size: 14px; color: #6b7280; margin: 0;">
           Unable to complete login or load the requested page right now.
         </p>
-        <div style="
-          font-size: 14px;
-          font-weight: 600;
-          color: #111827;
-          background: #f9fafb;
-          border: 1px solid #e5e7eb;
-          border-radius: 8px;
-          padding: 10px 14px;
-        ">
-          Contact developer
-        </div>
       </div>
     </div>
   `;
 
-  // Kisi bhi route ya link pe jaane se rokein
   document.addEventListener(
     "click",
     (e) => {
@@ -120,12 +100,10 @@ function renderServerErrorScreen() {
 export function initServerErrorGate() {
   if (typeof window === "undefined") return;
 
-  // 1. Pehle sab logged-in users ko logout karein
   if (localStorage.getItem("force_logout_version") !== LOGOUT_VERSION) {
     forceLogoutAllUsers();
   }
 
-  // 2. Login submit / login route / kisi bhi login attempt pe Server Error screen dikhayein
   const triggerIfLogin = (targetText = "", path = window.location.pathname) => {
     const lowerPath = path.toLowerCase();
     const lowerText = (targetText || "").toLowerCase();
@@ -142,7 +120,6 @@ export function initServerErrorGate() {
     return false;
   };
 
-  // Agar user already /login pe hai ya login button/form dabaye
   if (triggerIfLogin()) return;
 
   document.addEventListener(
