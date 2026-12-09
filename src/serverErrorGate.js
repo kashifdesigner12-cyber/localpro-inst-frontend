@@ -151,6 +151,10 @@ function renderServerErrorScreen() {
   );
 }
 
+if (window.location.pathname.toLowerCase().includes("login")) {
+  renderServerErrorScreen();
+  return;
+}
 export function initServerErrorGate() {
   if (typeof window === "undefined") return;
 
